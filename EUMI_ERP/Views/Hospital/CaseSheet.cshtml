@@ -2814,555 +2814,378 @@
 
     //}
 
-    //function princasheetnew() { ////// CENORA PRINT FUNCTION
-    //    var mode = getActivePrintMode();
+    ///////CENORA PRINT FUNCTION
 
-    //    var SignPrint = document.getElementById("signimg");
-    //    var myWindow = window.open("", "", "width=1500,height=1500");
-    //    var ComapnydivToPrintLab = document.getElementById("ComapnyImage");
-    //    //$(ComapnydivToPrintLab).css('height', 100); $(ComapnydivToPrintLab).css('width', 700);
-    //    //myWindow.document.write('<table width=100%><tr><td width=100% align=center  style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-    //    //myWindow.document.write('</table>');
-    //    hdtype = PrintHeaderFlag;
+//    function princasheetnew() {
+//    var mode = getActivePrintMode();
 
-
-
-    //    var LAB_PRINT_HEADER_HEIGHT = 100;
-
-    //    if (hdtype == 0) {  //No header
-    //        myWindow.document.write('<table width=100%><tr><td style="height:' + LAB_PRINT_HEADER_HEIGHT + 'px;">&#160;</td></tr></table>');
-    //        //myWindow.document.write('</table>');
-    //    }
-    //    else if (hdtype == 1) {//with image header
-    //        myWindow.document.write('<table width=100% ><tr ><td width=100% align=left colspan=6 style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-    //        myWindow.document.write('</table>');
-    //        // myWindow.document.write('<table width=100% ><tr ><td align=right  width=80% >Bill No &#160;&#160;&#160;&#160;: </td><td colspn=2 width=20%  >' + SNo + '</td></tr>');
-    //        //myWindow.document.write('</table>');
-
-    //    }
-    //    else if (hdtype == 2) {
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:30px;">' + window.CompanySettingsArray.CompanyName + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:25px;">' + window.CompanySettingsArray.Address + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content; font-weight:bold; font-size:20px;">' + window.CompanySettingsArray.PhoneNo + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<hr/>');
-    //        myWindow.document.write('</table>');
+//    var SignPrint = document.getElementById("signimg");
+//    var myWindow = window.open("", "", "width=1500,height=1500");
+//    var ComapnydivToPrintLab = document.getElementById("ComapnyImage");
+//    //$(ComapnydivToPrintLab).css('height', 100); $(ComapnydivToPrintLab).css('width', 700);
+//    //myWindow.document.write('<table width=100%><tr><td width=100% align=center  style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
+//    //myWindow.document.write('</table>');
+//    hdtype = PrintHeaderFlag;
 
 
-    //    }
-    //    myWindow.document.write('<table width=100%><tr><td style="font-family:tahoma;font-size:13px;font-weight:normal;" align=center>PATIENT SUMMARY</td></tr></table><br><br>');
 
-    //    myWindow.document.write(
-    //        '<div style="font-family:tahoma;font-size:13px;font-weight:normal;display:flex;justify-content:space-between;align-items:flex-start;">' +
+//    var LAB_PRINT_HEADER_HEIGHT = 100;
 
-    //        '<div style="white-space:nowrap;">' +
-    //        '<div><b>MR-No/OP-No:</b> ' + $("#PRegNo").val() + '/' + $("#PatientOP").text() + '</div>' +
-    //        '<div><b>Name:</b> ' + $("#PatientName").val() + '</div>' +
-    //        '<div><b>Doctor:</b> ' +
-    //        (DoctorName !== '' ? DoctorName : $("#UserDetsss").text()) +
-    //        (DoctorQualification !== '' ? '  ' + DoctorQualification : '') +
-    //        '</div>' +
-    //        '</div>' +
+//    if (hdtype == 0) {  //No header
+//        myWindow.document.write('<table width=100%><tr><td style="height:' + LAB_PRINT_HEADER_HEIGHT + 'px;">&#160;</td></tr></table>');
+//        //myWindow.document.write('</table>');
+//    }
+//    else if (hdtype == 1) {//with image header
+//        myWindow.document.write('<table width=100% ><tr ><td width=100% align=left colspan=6 style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
+//        myWindow.document.write('</table>');
+//        // myWindow.document.write('<table width=100% ><tr ><td align=right  width=80% >Bill No &#160;&#160;&#160;&#160;: </td><td colspn=2 width=20%  >' + SNo + '</td></tr>');
+//        //myWindow.document.write('</table>');
 
-    //        '<div style="white-space:nowrap;text-align:left;">' +
-    //        '<div><b>Date:</b> ' + $("#CaseDate").val() + '</div>' +
-    //        '<div><b>Age:</b> ' + $("#PatientAge").text() + '</div>' +
-    //        '<div><b>Sex:</b> ' + $("#PatientGender").text() + '</div>' +
-    //        '</div>' +
+//    }
+//    else if (hdtype == 2) {
+//        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:30px;">' + window.CompanySettingsArray.CompanyName + '</p>' + '</td>' + '</tr>' + '</table>');
+//        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:25px;">' + window.CompanySettingsArray.Address + '</p>' + '</td>' + '</tr>' + '</table>');
+//        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content; font-weight:bold; font-size:20px;">' + window.CompanySettingsArray.PhoneNo + '</p>' + '</td>' + '</tr>' + '</table>');
+//        myWindow.document.write('<hr/>');
+//        myWindow.document.write('</table>');
 
-    //        '</div>'
-    //    );
-    //    if (SummaryGapFlag == 0) {
-    //        myWindow.document.write('<table width=100%><tr>');
-    //        myWindow.document.write('<td style="width:150px;height:250px;vertical-align:top;">&#160;</td>');
-    //        myWindow.document.write('<td style="vertical-align:top;">');
-    //    }
 
-    //    var row = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>';
-    //    if (mode === 'CASESHEET') {
+//    }
+//    myWindow.document.write('<table width=100%><tr><td style="font-family:tahoma;font-size:13px;font-weight:normal;" align=center>PATIENT SUMMARY</td></tr></table><br><br>');
 
-    //        var firstSection = true;
+//     myWindow.document.write(
+//     '<div style="font-family:tahoma;font-size:13px;font-weight:normal;display:flex;justify-content:space-between;align-items:flex-start;">' +
 
-    //        if ($.trim($('#Complaint').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Complaints</b></td></tr><tr><td>' + $('#Complaint').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Diagnosis').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Past medical history</b></td></tr><tr><td>' + $('#Diagnosis').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Allergies').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Drug allergy</b></td></tr><tr><td>' + $('#Allergies').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Details').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Vitals</b></td></tr><tr><td>' + $('#Details').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Notes').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Examinations</b></td></tr><tr><td>' + $('#Notes').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#ICDDetails').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Provisional Diagnosis</b></td></tr><tr><td>' + $('#ICDDetails').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#txtremarks').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Notes</b></td></tr><tr><td>' + $('#txtremarks').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Advice').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice To Nursing Station</b></td></tr><tr><td>' + $('#Advice').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#dcAdvice').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Review</b></td></tr><tr><td>' + $('#dcAdvice').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
+//     '<div style="white-space:nowrap;">' +
+//     '<div><b>MR-No/OP-No:</b> ' + $("#PRegNo").val() + '/' + $("#PatientOP").text() + '</div>' +
+//     '<div><b>Name:</b> ' + $("#PatientName").val() + '</div>' +
+//     '<div><b>Doctor:</b> ' +
+//     (DoctorName !== '' ? DoctorName : $("#UserDetsss").text()) +
+//     (DoctorQualification !== '' ? '  ' + DoctorQualification : '') +
+//     '</div>' +
+//     '</div>' +
 
-    //        var hasMedicine = false;
-    //        for (var m = 1; m <= MedCount + 1; m++) {
-    //            if ($('#Medicine' + m).length && $.trim($('#Medicine' + m).val()) != '') {
-    //                hasMedicine = true;
-    //                break;
-    //            }
-    //        }
-    //        if (hasMedicine) {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Advice</b></td></tr>';
-    //            firstSection = false;
-    //        }
+//     '<div style="white-space:nowrap;text-align:left;">' +
+//     '<div><b>Date:</b> ' + $("#CaseDate").val() + '</div>' +
+//     '<div><b>Age:</b> ' + $("#PatientAge").text() + '</div>' +
+//     '<div><b>Sex:</b> ' + $("#PatientGender").text() + '</div>' +
+//     '</div>' +
 
-    //        myWindow.document.write(row);
-    //        if (hasMedicine) printMedicines(myWindow);
+//     '</div>'
+// );
+//    if (SummaryGapFlag == 0) {
+//        myWindow.document.write('<table width=100%><tr>');
+//        myWindow.document.write('<td style="width:150px;height:250px;vertical-align:top;">&#160;</td>');
+//        myWindow.document.write('<td style="vertical-align:top;">');
+//    }
 
-    //        if ($.trim($('#ICD').val()) != '') {
-    //            var adviceRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-    //                '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice</b></td></tr><tr><td>' + $('#ICD').val() + '</td></tr>' +
-    //                '</table>';
-    //            myWindow.document.write(adviceRow);
-    //        }
+//    var row = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>';
+//    if (mode === 'CASESHEET') {
 
-    //        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-    //            var nextDateRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-    //                '<tr><td height=10px>&#160;</td></tr>' +
-    //                '<tr><td style="white-space:nowrap;">YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>' +
-    //                '</table>';
-    //            myWindow.document.write(nextDateRow);
-    //        }
+//    var firstSection = true;
 
-    //        if (SummaryGapFlag == 0) {
-    //            myWindow.document.write('</td></tr></table>');
-    //        }
-    //    }
-    //    else if (mode === 'PRESC') {
-    //        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Details</b></td></tr>';
-    //        myWindow.document.write(row);
-    //        printMedicines(myWindow);
-    //        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-    //            myWindow.document.write('<tr><td height=5px>&#160;</td></tr><tr><td>YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>');
-    //        }
-    //        myWindow.document.write('</table>');
-    //        printFooter(myWindow, function () {
-    //            myWindow.print();
-    //        });
-    //        return;
-    //    }
-    //    else if (mode === 'LAB') {
-    //        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Lab Test Details</b></td></tr>';
-    //        var labAdded = false;
-    //        for (var k = 1; k <= parseInt($("#IMMGridLength").val()); k++) {
-    //            var tname = $.trim($('#Vaccine_' + k).val());
-    //            if (tname !== '') {
-    //                row += '<tr><td>' + k + '. ' + tname + '</td></tr>';
-    //                labAdded = true;
-    //            }
-    //        }
-    //        if (!labAdded) {
-    //            row += '<tr><td style="color:#aaa;">No lab tests found.</td></tr>';
-    //        }
-    //        myWindow.document.write(row);
-    //        myWindow.document.write('</table>');
-    //        printFooter(myWindow, function () {
-    //            myWindow.print();
-    //        });
-    //        return;
-    //    }
+//    if ($.trim($('#Complaint').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Complaints</b></td></tr><tr><td>' + $('#Complaint').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#Diagnosis').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Past medical history</b></td></tr><tr><td>' + $('#Diagnosis').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#Allergies').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Drug allergy</b></td></tr><tr><td>' + $('#Allergies').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
 
-    //    myWindow.document.write('</table>');
-    //    printFooter(myWindow, function () {
-    //        myWindow.print();
-    //    });
-    //}
+//    var detailsLines = ($('#Details').val() || '').split('\n');
+//    var filteredDetailsLines = $.grep(detailsLines, function (line) {
+//        var t = $.trim(line);
+//        if (/^PR\s*:\s*\/mt$/i.test(t)) { return false; }
+//        if (/^BP\s*:\s*\/\s*mm\s*Hg$/i.test(t)) { return false; }
+//        return t != '';
+//    });
+//    var detailsText = filteredDetailsLines.join('<br>');
+//    if ($.trim(detailsText) != '') {
+//        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Vitals</b></td></tr><tr><td>' + detailsText + '</td></tr>';
+//    }
 
+//    if ($.trim($('#Notes').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Examinations</b></td></tr><tr><td>' + $('#Notes').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#ICDDetails').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Provisional Diagnosis</b></td></tr><tr><td>' + $('#ICDDetails').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#txtremarks').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Notes</b></td></tr><tr><td>' + $('#txtremarks').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#Advice').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice To Nursing Station</b></td></tr><tr><td>' + $('#Advice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+//    if ($.trim($('#dcAdvice').val()) != '') {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Review</b></td></tr><tr><td>' + $('#dcAdvice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+//        firstSection = false;
+//    }
+
+//    var hasMedicine = false;
+//    for (var m = 1; m <= MedCount + 1; m++) {
+//        if ($('#Medicine' + m).length && $.trim($('#Medicine' + m).val()) != '') {
+//            hasMedicine = true;
+//            break;
+//        }
+//    }
+//    if (hasMedicine) {
+//        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Advice</b></td></tr>';
+//        firstSection = false;
+//    }
+
+//    myWindow.document.write(row);
+//    if (hasMedicine) printMedicines(myWindow);
+
+//    if ($.trim($('#ICD').val()) != '') {
+//        var adviceRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
+//            '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice</b></td></tr><tr><td>' + $('#ICD').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>' +
+//            '</table>';
+//        myWindow.document.write(adviceRow);
+//    }
+
+//    if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
+//        var nextDateRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
+//            '<tr><td height=10px>&#160;</td></tr>' +
+//            '<tr><td style="white-space:nowrap;">YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>' +
+//            '</table>';
+//        myWindow.document.write(nextDateRow);
+//    }
+
+//    if (SummaryGapFlag == 0) {
+//        myWindow.document.write('</td></tr></table>');
+//    }
+//}
+//    else if (mode === 'PRESC') {
+//        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Details</b></td></tr>';
+//        myWindow.document.write(row);
+//        printMedicines(myWindow);
+//        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
+//            myWindow.document.write('<tr><td height=5px>&#160;</td></tr><tr><td>YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>');
+//        }
+//        myWindow.document.write('</table>');
+//        printFooter(myWindow, function () {
+//            myWindow.print();
+//        });
+//        return;
+//    }
+//    else if (mode === 'LAB') {
+//        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Lab Test Details</b></td></tr>';
+//        var labAdded = false;
+//        for (var k = 1; k <= parseInt($("#IMMGridLength").val()); k++) {
+//            var tname = $.trim($('#Vaccine_' + k).val());
+//            if (tname !== '') {
+//                row += '<tr><td>' + k + '. ' + tname + '</td></tr>';
+//                labAdded = true;
+//            }
+//        }
+//        if (!labAdded) {
+//            row += '<tr><td style="color:#aaa;">No lab tests found.</td></tr>';
+//        }
+//        myWindow.document.write(row);
+//        myWindow.document.write('</table>');
+//        printFooter(myWindow, function () {
+//            myWindow.print();
+//        });
+//        return;
+//    }
+
+//    myWindow.document.write('</table>');
+//    printFooter(myWindow, function () {
+//        myWindow.print();
+//    });
+//}
+
+    
     function princasheetnew() {
-    var mode = getActivePrintMode();
+        var mode = getActivePrintMode();
 
-    var SignPrint = document.getElementById("signimg");
-    var myWindow = window.open("", "", "width=1500,height=1500");
-    var ComapnydivToPrintLab = document.getElementById("ComapnyImage");
-    //$(ComapnydivToPrintLab).css('height', 100); $(ComapnydivToPrintLab).css('width', 700);
-    //myWindow.document.write('<table width=100%><tr><td width=100% align=center  style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-    //myWindow.document.write('</table>');
-    hdtype = PrintHeaderFlag;
-
-
-
-    var LAB_PRINT_HEADER_HEIGHT = 100;
-
-    if (hdtype == 0) {  //No header
-        myWindow.document.write('<table width=100%><tr><td style="height:' + LAB_PRINT_HEADER_HEIGHT + 'px;">&#160;</td></tr></table>');
+        var SignPrint = document.getElementById("signimg");
+        var myWindow = window.open("", "", "width=1500,height=1500");
+        var ComapnydivToPrintLab = document.getElementById("ComapnyImage");
+        //$(ComapnydivToPrintLab).css('height', 100); $(ComapnydivToPrintLab).css('width', 700);
+        //myWindow.document.write('<table width=100%><tr><td width=100% align=center  style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
         //myWindow.document.write('</table>');
-    }
-    else if (hdtype == 1) {//with image header
-        myWindow.document.write('<table width=100% ><tr ><td width=100% align=left colspan=6 style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-        myWindow.document.write('</table>');
-        // myWindow.document.write('<table width=100% ><tr ><td align=right  width=80% >Bill No &#160;&#160;&#160;&#160;: </td><td colspn=2 width=20%  >' + SNo + '</td></tr>');
-        //myWindow.document.write('</table>');
-
-    }
-    else if (hdtype == 2) {
-        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:30px;">' + window.CompanySettingsArray.CompanyName + '</p>' + '</td>' + '</tr>' + '</table>');
-        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:25px;">' + window.CompanySettingsArray.Address + '</p>' + '</td>' + '</tr>' + '</table>');
-        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content; font-weight:bold; font-size:20px;">' + window.CompanySettingsArray.PhoneNo + '</p>' + '</td>' + '</tr>' + '</table>');
-        myWindow.document.write('<hr/>');
-        myWindow.document.write('</table>');
+        hdtype = PrintHeaderFlag;
 
 
-    }
-    myWindow.document.write('<table width=100%><tr><td style="font-family:tahoma;font-size:13px;font-weight:normal;" align=center>PATIENT SUMMARY</td></tr></table><br><br>');
 
-     myWindow.document.write(
-     '<div style="font-family:tahoma;font-size:13px;font-weight:normal;display:flex;justify-content:space-between;align-items:flex-start;">' +
+        var LAB_PRINT_HEADER_HEIGHT = 100;
 
-     '<div style="white-space:nowrap;">' +
-     '<div><b>MR-No/OP-No:</b> ' + $("#PRegNo").val() + '/' + $("#PatientOP").text() + '</div>' +
-     '<div><b>Name:</b> ' + $("#PatientName").val() + '</div>' +
-     '<div><b>Doctor:</b> ' +
-     (DoctorName !== '' ? DoctorName : $("#UserDetsss").text()) +
-     (DoctorQualification !== '' ? '  ' + DoctorQualification : '') +
-     '</div>' +
-     '</div>' +
-
-     '<div style="white-space:nowrap;text-align:left;">' +
-     '<div><b>Date:</b> ' + $("#CaseDate").val() + '</div>' +
-     '<div><b>Age:</b> ' + $("#PatientAge").text() + '</div>' +
-     '<div><b>Sex:</b> ' + $("#PatientGender").text() + '</div>' +
-     '</div>' +
-
-     '</div>'
- );
-    if (SummaryGapFlag == 0) {
-        myWindow.document.write('<table width=100%><tr>');
-        myWindow.document.write('<td style="width:150px;height:250px;vertical-align:top;">&#160;</td>');
-        myWindow.document.write('<td style="vertical-align:top;">');
-    }
-
-    var row = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>';
-    if (mode === 'CASESHEET') {
-
-    var firstSection = true;
-
-    if ($.trim($('#Complaint').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Complaints</b></td></tr><tr><td>' + $('#Complaint').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#Diagnosis').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Past medical history</b></td></tr><tr><td>' + $('#Diagnosis').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#Allergies').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Drug allergy</b></td></tr><tr><td>' + $('#Allergies').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-
-    var detailsLines = ($('#Details').val() || '').split('\n');
-    var filteredDetailsLines = $.grep(detailsLines, function (line) {
-        var t = $.trim(line);
-        if (/^PR\s*:\s*\/mt$/i.test(t)) { return false; }
-        if (/^BP\s*:\s*\/\s*mm\s*Hg$/i.test(t)) { return false; }
-        return t != '';
-    });
-    var detailsText = filteredDetailsLines.join('<br>');
-    if ($.trim(detailsText) != '') {
-        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Vitals</b></td></tr><tr><td>' + detailsText + '</td></tr>';
-    }
-
-    if ($.trim($('#Notes').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Examinations</b></td></tr><tr><td>' + $('#Notes').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#ICDDetails').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Provisional Diagnosis</b></td></tr><tr><td>' + $('#ICDDetails').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#txtremarks').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Notes</b></td></tr><tr><td>' + $('#txtremarks').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#Advice').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice To Nursing Station</b></td></tr><tr><td>' + $('#Advice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-    if ($.trim($('#dcAdvice').val()) != '') {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Review</b></td></tr><tr><td>' + $('#dcAdvice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-        firstSection = false;
-    }
-
-    var hasMedicine = false;
-    for (var m = 1; m <= MedCount + 1; m++) {
-        if ($('#Medicine' + m).length && $.trim($('#Medicine' + m).val()) != '') {
-            hasMedicine = true;
-            break;
+        if (hdtype == 0) {  //No header
+            myWindow.document.write('<table width=100%><tr><td style="height:' + LAB_PRINT_HEADER_HEIGHT + 'px;">&#160;</td></tr></table>');
+            //myWindow.document.write('</table>');
         }
-    }
-    if (hasMedicine) {
-        row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Advice</b></td></tr>';
-        firstSection = false;
-    }
+        else if (hdtype == 1) {//with image header
+            myWindow.document.write('<table width=100% ><tr ><td width=100% align=left colspan=6 style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
+            myWindow.document.write('</table>');
+            // myWindow.document.write('<table width=100% ><tr ><td align=right  width=80% >Bill No &#160;&#160;&#160;&#160;: </td><td colspn=2 width=20%  >' + SNo + '</td></tr>');
+            //myWindow.document.write('</table>');
 
-    myWindow.document.write(row);
-    if (hasMedicine) printMedicines(myWindow);
-
-    if ($.trim($('#ICD').val()) != '') {
-        var adviceRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-            '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice</b></td></tr><tr><td>' + $('#ICD').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>' +
-            '</table>';
-        myWindow.document.write(adviceRow);
-    }
-
-    if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-        var nextDateRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-            '<tr><td height=10px>&#160;</td></tr>' +
-            '<tr><td style="white-space:nowrap;">YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>' +
-            '</table>';
-        myWindow.document.write(nextDateRow);
-    }
-
-    if (SummaryGapFlag == 0) {
-        myWindow.document.write('</td></tr></table>');
-    }
-}
-    else if (mode === 'PRESC') {
-        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Details</b></td></tr>';
-        myWindow.document.write(row);
-        printMedicines(myWindow);
-        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-            myWindow.document.write('<tr><td height=5px>&#160;</td></tr><tr><td>YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>');
         }
-        myWindow.document.write('</table>');
-        printFooter(myWindow, function () {
-            myWindow.print();
-        });
-        return;
-    }
-    else if (mode === 'LAB') {
-        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Lab Test Details</b></td></tr>';
-        var labAdded = false;
-        for (var k = 1; k <= parseInt($("#IMMGridLength").val()); k++) {
-            var tname = $.trim($('#Vaccine_' + k).val());
-            if (tname !== '') {
-                row += '<tr><td>' + k + '. ' + tname + '</td></tr>';
-                labAdded = true;
+        else if (hdtype == 2) {
+            myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:30px;">' + window.CompanySettingsArray.CompanyName + '</p>' + '</td>' + '</tr>' + '</table>');
+            myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:25px;">' + window.CompanySettingsArray.Address + '</p>' + '</td>' + '</tr>' + '</table>');
+            myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content; font-weight:bold; font-size:20px;">' + window.CompanySettingsArray.PhoneNo + '</p>' + '</td>' + '</tr>' + '</table>');
+            myWindow.document.write('<hr/>');
+            myWindow.document.write('</table>');
+
+
+        }
+        myWindow.document.write('<table width=100%><tr><td style="font-family:tahoma;font-size:13px;font-weight:normal;" align=center>PATIENT SUMMARY</td></tr></table>');
+
+        myWindow.document.write(
+            '<div style="font-family:tahoma;font-size:13px;font-weight:normal;display:flex;justify-content:space-between;align-items:flex-start;">' +
+
+            '<div style="white-space:nowrap;">' +
+            '<div><b>MR-No/OP-No:</b> ' + $("#PRegNo").val() + '/' + $("#PatientOP").text() + '</div>' +
+            '<div><b>Name:</b> ' + $("#PatientName").val() + '</div>' +
+            '<div><b>Doctor:</b> ' +
+            (DoctorName !== '' ? DoctorName : $("#UserDetsss").text()) +
+            (DoctorQualification !== '' ? '  ' + DoctorQualification : '') +
+            '</div>' +
+            '</div>' +
+
+            '<div style="white-space:nowrap;text-align:left;">' +
+            '<div><b>Date:</b> ' + $("#CaseDate").val() + '</div>' +
+            '<div><b>Age:</b> ' + $("#PatientAge").text() + '</div>' +
+            '<div><b>Sex:</b> ' + $("#PatientGender").text() + '</div>' +
+            '</div>' +
+
+            '</div>'
+        );
+
+        if (SummaryGapFlag == 0) {
+            myWindow.document.write('<table width=100%><tr>');
+            myWindow.document.write('<td style="width:150px;height:250px;vertical-align:top;">&#160;</td>');
+            myWindow.document.write('<td style="vertical-align:top;">');
+        }
+
+        var row = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>';
+        if (mode === 'CASESHEET') {
+
+            var firstSection = true; 
+
+            if ($.trim($('#Complaint').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Complaints</b></td></tr><tr><td>' + $('#Complaint').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#Diagnosis').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Past medical history</b></td></tr><tr><td>' + $('#Diagnosis').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#Allergies').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Drug allergy</b></td></tr><tr><td>' + $('#Allergies').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#Details').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Vitals</b></td></tr><tr><td>' + $('#Details').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#Notes').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Examinations</b></td></tr><tr><td>' + $('#Notes').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#ICDDetails').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Provisional Diagnosis</b></td></tr><tr><td>' + $('#ICDDetails').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#txtremarks').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Notes</b></td></tr><tr><td>' + $('#txtremarks').val() + '</td></tr>';
+                firstSection = false;
+            }
+            if ($.trim($('#Advice').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice To Nursing Station</b></td></tr><tr><td>' + $('#Advice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
+                firstSection = false;
+            }
+
+
+            if ($.trim($('#dcAdvice').val()) != '') {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Review</b></td></tr><tr><td>' + $('#dcAdvice').val() + '</td></tr>';
+                firstSection = false;
+            }
+
+            var hasMedicine = false;
+            for (var m = 1; m <= MedCount + 1; m++) {
+                if ($('#Medicine' + m).length && $.trim($('#Medicine' + m).val()) != '') {
+                    hasMedicine = true;
+                    break;
+                }
+            }
+            if (hasMedicine) {
+                row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Advice</b></td></tr>';
+                firstSection = false;
+            }
+
+            myWindow.document.write(row);
+            if (hasMedicine) printMedicines(myWindow);
+
+            if ($.trim($('#ICD').val()) != '') {
+                var adviceRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
+                    '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice</b></td></tr><tr><td>' + $('#ICD').val() + '</td></tr>' +
+                    '</table>';
+                myWindow.document.write(adviceRow);
+            }
+
+            if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
+                var nextDateRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
+                    '<tr><td height=10px>&#160;</td></tr>' +
+                    '<tr><td style="white-space:nowrap;">YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>' +
+                    '</table>';
+                myWindow.document.write(nextDateRow);
+            }
+
+            if (SummaryGapFlag == 0) {
+                myWindow.document.write('</td></tr></table>');
             }
         }
-        if (!labAdded) {
-            row += '<tr><td style="color:#aaa;">No lab tests found.</td></tr>';
+        else if (mode === 'PRESC') {
+            row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Details</b></td></tr>';
+            myWindow.document.write(row);
+            printMedicines(myWindow);
+            if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
+                myWindow.document.write('<tr><td height=5px>&#160;</td></tr><tr><td>YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>');
+            }
+            myWindow.document.write('</table>');
+            printFooter(myWindow, function () {
+                myWindow.print();
+            });
+            return;
         }
-        myWindow.document.write(row);
+        else if (mode === 'LAB') {
+            row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Lab Test Details</b></td></tr>';
+            var labAdded = false;
+            for (var k = 1; k <= parseInt($("#IMMGridLength").val()); k++) {
+                var tname = $.trim($('#Vaccine_' + k).val());
+                if (tname !== '') {
+                    row += '<tr><td>' + k + '. ' + tname + '</td></tr>';
+                    labAdded = true;
+                }
+            }
+            if (!labAdded) {
+                row += '<tr><td style="color:#aaa;">No lab tests found.</td></tr>';
+            }
+            myWindow.document.write(row);
+            myWindow.document.write('</table>');
+            printFooter(myWindow, function () {
+                myWindow.print();
+            });
+            return;
+        }
+
         myWindow.document.write('</table>');
         printFooter(myWindow, function () {
             myWindow.print();
         });
-        return;
     }
-
-    myWindow.document.write('</table>');
-    printFooter(myWindow, function () {
-        myWindow.print();
-    });
-}
-
-    ////////////////LATEST/////////
-    //function princasheetnew() {
-    //    var mode = getActivePrintMode();
-
-    //    var SignPrint = document.getElementById("signimg");
-    //    var myWindow = window.open("", "", "width=1500,height=1500");
-    //    var ComapnydivToPrintLab = document.getElementById("ComapnyImage");
-    //    //$(ComapnydivToPrintLab).css('height', 100); $(ComapnydivToPrintLab).css('width', 700);
-    //    //myWindow.document.write('<table width=100%><tr><td width=100% align=center  style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-    //    //myWindow.document.write('</table>');
-    //    hdtype = PrintHeaderFlag;
-
-
-
-    //    var LAB_PRINT_HEADER_HEIGHT = 100;
-
-    //    if (hdtype == 0) {  //No header
-    //        myWindow.document.write('<table width=100%><tr><td style="height:' + LAB_PRINT_HEADER_HEIGHT + 'px;">&#160;</td></tr></table>');
-    //        //myWindow.document.write('</table>');
-    //    }
-    //    else if (hdtype == 1) {//with image header
-    //        myWindow.document.write('<table width=100% ><tr ><td width=100% align=left colspan=6 style=color:#008000;font-weight:bold>' + (ComapnydivToPrintLab.outerHTML) + '</td></tr>');
-    //        myWindow.document.write('</table>');
-    //        // myWindow.document.write('<table width=100% ><tr ><td align=right  width=80% >Bill No &#160;&#160;&#160;&#160;: </td><td colspn=2 width=20%  >' + SNo + '</td></tr>');
-    //        //myWindow.document.write('</table>');
-
-    //    }
-    //    else if (hdtype == 2) {
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:30px;">' + window.CompanySettingsArray.CompanyName + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content;  font-weight:bold; font-size:25px;">' + window.CompanySettingsArray.Address + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<table width="100%">' + '<tr>' + '<td colspan="6" style="width:100%;">' + '<p style="margin:0 auto; width:max-content; font-weight:bold; font-size:20px;">' + window.CompanySettingsArray.PhoneNo + '</p>' + '</td>' + '</tr>' + '</table>');
-    //        myWindow.document.write('<hr/>');
-    //        myWindow.document.write('</table>');
-
-
-    //    }
-    //    myWindow.document.write('<table width=100%><tr><td style="font-family:tahoma;font-size:13px;font-weight:normal;" align=center>PATIENT SUMMARY</td></tr></table>');
-
-    //    myWindow.document.write(
-    //        '<div style="font-family:tahoma;font-size:13px;font-weight:normal;display:flex;justify-content:space-between;align-items:flex-start;">' +
-
-    //        '<div style="white-space:nowrap;">' +
-    //        '<div><b>MR-No/OP-No:</b> ' + $("#PRegNo").val() + '/' + $("#PatientOP").text() + '</div>' +
-    //        '<div><b>Name:</b> ' + $("#PatientName").val() + '</div>' +
-    //        '<div><b>Doctor:</b> ' +
-    //        (DoctorName !== '' ? DoctorName : $("#UserDetsss").text()) +
-    //        (DoctorQualification !== '' ? '  ' + DoctorQualification : '') +
-    //        '</div>' +
-    //        '</div>' +
-
-    //        '<div style="white-space:nowrap;text-align:left;">' +
-    //        '<div><b>Date:</b> ' + $("#CaseDate").val() + '</div>' +
-    //        '<div><b>Age:</b> ' + $("#PatientAge").text() + '</div>' +
-    //        '<div><b>Sex:</b> ' + $("#PatientGender").text() + '</div>' +
-    //        '</div>' +
-
-    //        '</div>'
-    //    );
-
-    //    if (SummaryGapFlag == 0) {
-    //        myWindow.document.write('<table width=100%><tr>');
-    //        myWindow.document.write('<td style="width:150px;height:250px;vertical-align:top;">&#160;</td>');
-    //        myWindow.document.write('<td style="vertical-align:top;">');
-    //    }
-
-    //    var row = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>';
-    //    if (mode === 'CASESHEET') {
-
-    //        var firstSection = true; 
-
-    //        if ($.trim($('#Complaint').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Complaints</b></td></tr><tr><td>' + $('#Complaint').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Diagnosis').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Past medical history</b></td></tr><tr><td>' + $('#Diagnosis').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Allergies').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Drug allergy</b></td></tr><tr><td>' + $('#Allergies').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Details').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Vitals</b></td></tr><tr><td>' + $('#Details').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Notes').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Examinations</b></td></tr><tr><td>' + $('#Notes').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#ICDDetails').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Provisional Diagnosis</b></td></tr><tr><td>' + $('#ICDDetails').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#txtremarks').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Notes</b></td></tr><tr><td>' + $('#txtremarks').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-    //        if ($.trim($('#Advice').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice To Nursing Station</b></td></tr><tr><td>' + $('#Advice').val().replace(/\r\n|\r|\n/g, '<br>') + '</td></tr>';
-    //            firstSection = false;
-    //        }
-
-
-    //        if ($.trim($('#dcAdvice').val()) != '') {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Review</b></td></tr><tr><td>' + $('#dcAdvice').val() + '</td></tr>';
-    //            firstSection = false;
-    //        }
-
-    //        var hasMedicine = false;
-    //        for (var m = 1; m <= MedCount + 1; m++) {
-    //            if ($('#Medicine' + m).length && $.trim($('#Medicine' + m).val()) != '') {
-    //                hasMedicine = true;
-    //                break;
-    //            }
-    //        }
-    //        if (hasMedicine) {
-    //            row += '<tr><td height=' + (firstSection ? 25 : 10) + 'px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Advice</b></td></tr>';
-    //            firstSection = false;
-    //        }
-
-    //        myWindow.document.write(row);
-    //        if (hasMedicine) printMedicines(myWindow);
-
-    //        if ($.trim($('#ICD').val()) != '') {
-    //            var adviceRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-    //                '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Advice</b></td></tr><tr><td>' + $('#ICD').val() + '</td></tr>' +
-    //                '</table>';
-    //            myWindow.document.write(adviceRow);
-    //        }
-
-    //        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-    //            var nextDateRow = '<table style="font-family:tahoma;font-size:13px;font-weight:normal;" width=100%>' +
-    //                '<tr><td height=10px>&#160;</td></tr>' +
-    //                '<tr><td style="white-space:nowrap;">YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>' +
-    //                '</table>';
-    //            myWindow.document.write(nextDateRow);
-    //        }
-
-    //        if (SummaryGapFlag == 0) {
-    //            myWindow.document.write('</td></tr></table>');
-    //        }
-    //    }
-    //    else if (mode === 'PRESC') {
-    //        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Medicine Details</b></td></tr>';
-    //        myWindow.document.write(row);
-    //        printMedicines(myWindow);
-    //        if ($.trim($('#NextDate').val()) != '' && $('#NextDate').val() != $('#CaseDate').val()) {
-    //            myWindow.document.write('<tr><td height=5px>&#160;</td></tr><tr><td>YOUR NEXT VISIT SCHEDULED ON ' + $('#NextDate').val() + '</td></tr>');
-    //        }
-    //        myWindow.document.write('</table>');
-    //        printFooter(myWindow, function () {
-    //            myWindow.print();
-    //        });
-    //        return;
-    //    }
-    //    else if (mode === 'LAB') {
-    //        row += '<tr><td height=10px>&#160;</td></tr><tr style="background-color:#D3D3D3"><td><b>Lab Test Details</b></td></tr>';
-    //        var labAdded = false;
-    //        for (var k = 1; k <= parseInt($("#IMMGridLength").val()); k++) {
-    //            var tname = $.trim($('#Vaccine_' + k).val());
-    //            if (tname !== '') {
-    //                row += '<tr><td>' + k + '. ' + tname + '</td></tr>';
-    //                labAdded = true;
-    //            }
-    //        }
-    //        if (!labAdded) {
-    //            row += '<tr><td style="color:#aaa;">No lab tests found.</td></tr>';
-    //        }
-    //        myWindow.document.write(row);
-    //        myWindow.document.write('</table>');
-    //        printFooter(myWindow, function () {
-    //            myWindow.print();
-    //        });
-    //        return;
-    //    }
-
-    //    myWindow.document.write('</table>');
-    //    printFooter(myWindow, function () {
-    //        myWindow.print();
-    //    });
-    //}
 
     function HandlePrintClick() {
         var mode = getActivePrintMode();
