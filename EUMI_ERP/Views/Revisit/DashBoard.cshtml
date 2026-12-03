@@ -550,12 +550,16 @@
 <script>
 
 
+    //if (usermenu1.indexOf("M381") == -1) {
+    //    $('#expdiv').hide()
+    //}
+    //else {
+    //    $('#expdiv').show()
+    //    Search();
+    //}
+
     if (usermenu1.indexOf("M381") == -1) {
         $('#expdiv').hide()
-    }
-    else {
-        $('#expdiv').show()
-        Search();
     }
 
     function LabIPProcedureGraph(FromDate, ToDate, Grtype) {
@@ -740,16 +744,104 @@
     });
 
 
-    var CC = CurDate.split('/');
-   
+    //var CC = CurDate.split('/');
 
-    var MO = CC[1]
-    if (MO > 12) { (MO + 3) - 12 }
 
-    var Edate = MO + '/' + CC[2];
+    //var MO = CC[1]
+    //if (MO > 12) { (MO + 3) - 12 }
+
+    //var Edate = MO + '/' + CC[2];
+
+    function getExpiryMonthYear(curDate, monthsAhead) {
+        var p = curDate.split('/');
+        var d = new Date(Number(p[2]), Number(p[1]) - 1 + monthsAhead, 1);
+        var m = d.getMonth() + 1; if (m < 10) m = '0' + m;
+        return m + '/' + d.getFullYear();
+    }
+    var Edate = getExpiryMonthYear(CurDate, 12);
+
+    //function Search() {
+    //    //$("#LoadingSmall").show();
+    //    var data = {};
+    //    data.Param1 = '';
+    //    data.Param10 = Edate;
+    //    data.Param2 = 0;
+    //    data.Param3 = 0;
+    //    data.Param4 = 0;
+    //    data.Param5 = 0;
+    //    data.Param6 = 0;
+    //    data.DeptId = ERPDeptId;
+    //    data.UserId = ERPUserId;
+
+    //    $.ajax({
+    //        type: "POST",
+    //        url: "../Revisit/HMS_Rpt_ItemExpiry",
+    //        data: data,
+    //        success: function (result) {
+    //            LoadReport(result);
+    //        }
+    //    });
+    //}
+
+    //function LoadReport(result) {
+
+    //    disable_datatable('tbl_ItemExpiryReport');
+    //    Text = '<thead><tr>' +
+    //        '<th>SlNo</th>' +
+    //        '<th>Item Code</th>' +
+    //        '<th>Name</th>' +
+    //        '<th>Batch</th>' +
+    //        '<th>Expiry</th>' +
+
+    //        '<th>Location</th>' +
+    //        '<th>Stock</th>' +
+    //        '</tr><thead><tbody>';
+
+    //    if (result.length) {
+    //        //$('#ShowCreditBillPopUp').show()
+    //    }
+    //    else {
+    //        $('#ShowCreditBillPopUp').hide()
+    //    }
+    //    for (var i = 0; i < result.length; i++) {
+
+    //        var slno = i + 1;
+
+    //        var Style = "";
+    //        if (result[i].Flag == '1') { Style = 'background-color:#CFD8DC;font-weight:bold;'; }
+    //        else if (result[i].Flag == '2') { Style = 'font-weight:bold;'; }
+    //        else if (result[i].Flag == '3') { Style = 'background-color:#B0BEC5;font-weight:bold;'; }
+
+    //        var Stock = Number(result[i].LooseQuantity || 0);
+    //        if (Stock == 0) { Stock = ''; }
+
+    //        var Text = Text + '<tr style="' + Style + '">' +
+    //            '<td align="center">' + slno + '</td>' +
+    //            '<td>' + result[i].ItemCode + '</td>' +
+    //            '<td>' + result[i].ItemDesc + '</td>' +
+    //            '<td>' + result[i].Batch + '</td>' +
+    //            '<td>' + result[i].Expiry + '</td>' +
+
+    //            '<td>' + result[i].MedSchedule + '</td>' +
+    //            '<td align="center">' + Stock + '</td>' +
+    //            '</tr>';
+    //    }
+    //    Text = Text + '</tbody><tfoot><tr>' +
+    //        '<th></th>' +
+    //        '<th>Item Code</th>' +
+    //        '<th>Name</th>' +
+    //        '<th>Batch</th>' +
+    //        '<th>Expiry</th>' +
+
+    //        '<th>Location</th>' +
+    //        '<th></th>' +
+    //        '</tr></tfoot>';
+    //    $("#tbl_ItemExpiryReport").html(Text);
+    //    datatableWithsearch('tbl_ItemExpiryReport', true, '', 'itemListButtonPlace');
+
+    //}
 
     function Search() {
-        //$("#LoadingSmall").show();
         var data = {};
         data.Param1 = '';
         data.Param10 = Edate;
@@ -759,7 +851,7 @@
         data.Param5 = 0;
         data.Param6 = 0;
         data.DeptId = ERPDeptId;
-        data.UserId = ERPUserId;
+        data.UserId = 0;
 
         $.ajax({
             type: "POST",
@@ -772,61 +864,50 @@
     }
 
     function LoadReport(result) {
+        if (usermenu1.indexOf("M381") == -1) { return; }
 
         disable_datatable('tbl_ItemExpiryReport');
-        Text = '<thead><tr>' +
-            '<th>SlNo</th>' +
-            '<th>Item Code</th>' +
-            '<th>Name</th>' +
-            '<th>Batch</th>' +
-            '<th>Expiry</th>' +
 
-            '<th>Location</th>' +
-            '<th>Stock</th>' +
-            '</tr><thead><tbody>';
+        var realRows = result.filter(function (r) { return r.Flag != '3'; });
 
-        if (result.length) {
-            //$('#ShowCreditBillPopUp').show()
+        if (realRows.length === 0) {
+            $('#ShowCreditBillPopUp').hide();
+            $('#expdiv').hide();
+            return;
         }
-        else {
-            $('#ShowCreditBillPopUp').hide()
-        }
+
+        $('#expdiv').show();
+        $('#ShowCreditBillPopUp').show();
+        setTimeout(function () { $('#ShowCreditBillPopUp').fadeOut('slow'); }, 8000);
+
+        var Text = '<thead><tr>' +
+            '<th>SlNo</th><th>Item Code</th><th>Name</th><th>Batch</th>' +
+            '<th>Expiry</th><th>Location</th><th>Stock</th>' +
+            '</tr></thead><tbody>';
+
         for (var i = 0; i < result.length; i++) {
-
-            var slno = i + 1;
-
             var Style = "";
-            if (result[i].Flag == '1') { Style = 'background-color:#CFD8DC;font-weight:bold;'; }
-            else if (result[i].Flag == '2') { Style = 'font-weight:bold;'; }
-            else if (result[i].Flag == '3') { Style = 'background-color:#B0BEC5;font-weight:bold;'; }
+            if (result[i].Flag == '3') { Style = 'background-color:#B0BEC5;font-weight:bold;'; }
 
-            var Stock = Number(result[i].LooseQuantity || 0);
+            var Stock = Number(result[i].StockLoose || result[i].LooseQuantity || 0);
             if (Stock == 0) { Stock = ''; }
 
-            var Text = Text + '<tr style="' + Style + '">' +
-                '<td align="center">' + slno + '</td>' +
-                '<td>' + result[i].ItemCode + '</td>' +
-                '<td>' + result[i].ItemDesc + '</td>' +
-                '<td>' + result[i].Batch + '</td>' +
-                '<td>' + result[i].Expiry + '</td>' +
-
-                '<td>' + result[i].MedSchedule + '</td>' +
+            Text += '<tr style="' + Style + '">' +
+                '<td align="center">' + (i + 1) + '</td>' +
+                '<td>' + (result[i].ItemCode || result[i].S_ItemCode || '') + '</td>' +
+                '<td>' + (result[i].ItemDesc || result[i].S_ItemName || '') + '</td>' +
+                '<td>' + (result[i].Batch || result[i].S_Batch || '') + '</td>' +
+                '<td>' + (result[i].Expiry || result[i].S_ItemExpiry || '') + '</td>' +
+                '<td>' + (result[i].MedSchedule || '') + '</td>' +
                 '<td align="center">' + Stock + '</td>' +
                 '</tr>';
         }
-        Text = Text + '</tbody><tfoot><tr>' +
-            '<th></th>' +
-            '<th>Item Code</th>' +
-            '<th>Name</th>' +
-            '<th>Batch</th>' +
-            '<th>Expiry</th>' +
 
-            '<th>Location</th>' +
-            '<th></th>' +
-            '</tr></tfoot>';
+        Text += '</tbody><tfoot><tr><th></th><th>Item Code</th><th>Name</th><th>Batch</th>' +
+            '<th>Expiry</th><th>Location</th><th></th></tr></tfoot>';
+
         $("#tbl_ItemExpiryReport").html(Text);
         datatableWithsearch('tbl_ItemExpiryReport', true, '', 'itemListButtonPlace');
-
     }
 
     function getLastWeek(CurDate) {
