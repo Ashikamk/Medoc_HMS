@@ -2062,7 +2062,7 @@
 
         for (var i = 0; i < result.length; i++) {
 
-            // heading row when the group changes (MIN-MAX mode only)
+           
             if ($('#Type').val() == 'MIN' && result[i].DelFlag != lastFlag) {
                 lastFlag = result[i].DelFlag;
                 var title = (lastFlag == 2) ? 'Items with no Min qty' : 'Items below Min qty';

@@ -4129,7 +4129,7 @@ namespace EUMI_ERP
                 arlParms[0] = new SqlParameter("@StartingDate", LabBill.FromDate);
                 arlParms[1] = new SqlParameter("@Enddate", LabBill.ToDate);
                 arlParms[2] = new SqlParameter("@DocId", LabBill.Doctor);
-                return SQLHelper.ExecuteDataset("HMS_RPTProcedureBillItemWise", dbName, arlParms);
+                return SQLHelper.ExecuteDataset("   ", dbName, arlParms);
             }
             catch (Exception exMe)
             {

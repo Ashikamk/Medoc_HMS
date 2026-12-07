@@ -1591,7 +1591,9 @@ function CallViewList() {
                         "<td class='text-left'>" + result[n].checkflag + "                                   </td>" +
                         "<td class='text-left'>" + result[n].UserName + "                                   </td>" +
                         "<td class='text-left'>" + result[n].Location + "                                   </td>" +
-                        "<td class='text-right'>" + parseFloat(result[n].FCGrandTotal || 0).toFixed(Decimal) + " </td>" +
+                        //"<td class='text-right'>" + parseFloat(result[n].FCGrandTotal || 0).toFixed(Decimal) + " </td>" +
+                        "<td class='text-right'>" + (parseFloat(result[n].FCGrandTotal || 0) + parseFloat(result[n].RoundOff || 0)).toFixed(Decimal) + " </td>" +
+
                         "</tr>";
                 }
                 $('#tblViewList').html(ProdRow + '</tbody>');
@@ -1884,6 +1886,10 @@ function SalesGetandGets(result) {
     $('#UPISpecialFeeAmt').val(result[0].JobNo);
     $('#BAmount').val(result[0].Area);
     $('#SpecialFeeAmt').val(parseFloat(result[0].SpecialFeeAmt).toFixed(Decimal))
+    $('#TotalTaxable').val(parseFloat(result[0].TotalTaxable || 0).toFixed(Decimal));
+    $('#TotRoundOff').val(parseFloat(result[0].RoundOff || 0).toFixed(Decimal));
+    $('#BaseTextTotalProc').text((parseFloat(result[0].BaseTextTotal || 0) + parseFloat($('#ProcAmount').val() || 0) + parseFloat(result[0].RoundOff || 0)).toFixed(Decimal));
+
     mrpsellingratecalculation()
 
 }

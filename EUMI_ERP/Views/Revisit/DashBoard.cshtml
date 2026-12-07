@@ -759,7 +759,7 @@
         var m = d.getMonth() + 1; if (m < 10) m = '0' + m;
         return m + '/' + d.getFullYear();
     }
-    var Edate = getExpiryMonthYear(CurDate, 1);
+    var Edate = getExpiryMonthYear(CurDate, 4);
 
     //function Search() {
     //    //$("#LoadingSmall").show();
@@ -872,7 +872,7 @@
 
         var cp = CurDate.split('/');
         var today = new Date(Number(cp[2]), Number(cp[1]) - 1, Number(cp[0]));
-        var limit = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+        var limit = new Date(today.getTime() + 90 * 24 * 60 * 60 * 1000);
 
         var rows = [];
 
