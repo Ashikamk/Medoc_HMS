@@ -70,8 +70,30 @@ function SerialNoLoad() {
     });
 }
 
+//function DoctorLoad() {
+//    var data = {};                                       //dropdownbind
+//    data.DoctorId = 0;
+//    data.DeptId = ERPDeptId;
+//    $.ajax({
+//        type: "POST",
+//        url: "../Revisit/HMS_RevistDoctorGets",
+//        data: data,
+//        success: function (result) {
+//            if (result.oList.length > 0) {
+//                $("#DocName,#DoctorSearchId").empty()
+//                $("#DocName,#DoctorSearchId").append("<option value='0' Fee='0'>--Select--</option>");
+
+//                for (var i = 0; i < result.oList.length; i++) {
+//                    $("#DocName,#DoctorSearchId").append("<option value='" + result.oList[i].DoctorId + "' Fee='" + result.oList[i].ConsultFees + "'>" + result.oList[i].DoctorName + "</option>");
+//                }
+
+//            }
+//        }
+//    });
+//}
+
 function DoctorLoad() {
-    var data = {};                                       //dropdownbind
+    var data = {};
     data.DoctorId = 0;
     data.DeptId = ERPDeptId;
     $.ajax({
@@ -80,13 +102,30 @@ function DoctorLoad() {
         data: data,
         success: function (result) {
             if (result.oList.length > 0) {
-                $("#DocName,#DoctorSearchId").empty()
+                $("#DocName,#DoctorSearchId").empty();
                 $("#DocName,#DoctorSearchId").append("<option value='0' Fee='0'>--Select--</option>");
-
                 for (var i = 0; i < result.oList.length; i++) {
                     $("#DocName,#DoctorSearchId").append("<option value='" + result.oList[i].DoctorId + "' Fee='" + result.oList[i].ConsultFees + "'>" + result.oList[i].DoctorName + "</option>");
                 }
+            }
+        }
+    });
+    CounsellorLoad();
+}
 
+function CounsellorLoad() {
+    var data = {};
+    data.DoctorId = -1;
+    data.DeptId = ERPDeptId;
+    $.ajax({
+        type: "POST",
+        url: "../Revisit/HMS_RevistDoctorGets",
+        data: data,
+        success: function (result) {
+            $("#CounsellorName").empty();
+            $("#CounsellorName").append("<option value='0'>--Select--</option>");
+            for (var i = 0; i < result.oList.length; i++) {
+                $("#CounsellorName").append("<option value='" + result.oList[i].DoctorId + "'>" + result.oList[i].DoctorName + "</option>");
             }
         }
     });
@@ -244,7 +283,8 @@ function OKSaveandUpdateIPRegistration(Flag) {
     data.PatientId = $("#PatientId").val();
     data.DoctorId = $("#DocName").val();
     data.Date = $("#IPDate").val();
-    data.InTime = $("#IPSavedTime").val() + '##' + $("#bystandername").val() + '@@' + $("#bystanderphone").val();
+    //data.InTime = $("#IPSavedTime").val() + '##' + $("#bystandername").val() + '@@' + $("#bystanderphone").val();
+    data.InTime = $("#IPSavedTime").val() + '##' + $("#bystandername").val() + '@@' + $("#bystanderphone").val() + '@@' + $("#CounsellorName").val();
     data.RoomId = $("#RoomId").val();
     data.DelFlag = Flag;
     data.DeptId = ERPDeptId;
@@ -312,12 +352,19 @@ function GetList(result) {
         "<th>Contact</th>" +
        
         "<th>Doctor</th>" +
+        "<th>Counsellor</th>" +
         "<th>Status</th>" +
         "<th >Edit</th>" +
         "</tr></thead><tbody>";
     for (var i = 0; i < result.length; i++) {
 
-       var AA= (result[i].InTime).split("##");
+        var AA = (result[i].InTime).split("##");
+
+        var PH = (AA[2] || '').split('@@');
+        var CounsellorText = '';
+        if (PH[1] && PH[1] != '0') {
+            CounsellorText = $("#CounsellorName option[value='" + PH[1] + "']").text();
+        }
 
         if (result[i].Flag == 0) { var Status = '<span class="badge badge-warning">Admitted</span>'; } else { var Status = '<span class="badge badge-info">Discharged</span>'; }
 
@@ -332,9 +379,11 @@ function GetList(result) {
             '<td>' + result[i].Contact + '</td>' +
             '<td>' + result[i].Gender + '</td>' +
             '<td>' + AA[1] + '</td>' +
-            '<td>' + AA[2] + '</td>' +
+        //'<td>' + AA[2] + '</td>' +
+            '<td>' + PH[0] + '</td>' +
            
             '<td>' + result[i].DoctorName + '</td>' +
+            '<td>' + CounsellorText + '</td>' +
             '<td style="text-align:center">' + Status + '</td>' +
             '<td onclick="GetRows(' + result[i].IPMainId + ')" align=center><a>' + Editbutton + '</a></td>' +
             '</tr>';
@@ -352,6 +401,7 @@ function GetList(result) {
         "<th>Contact</th>" +
       
         "<th>Doctor</th>" +
+        "<th>Counsellor</th>" +
         "<th>Status</th>" +
         "<th > </th>" +
         "</tr></tfoot>");
@@ -436,7 +486,8 @@ function SaveNewAdmitDateTime() {
 
     var bystander = $('#bystandername').val() || '';
     var bystanderPhone = $('#bystanderphone').val() || '';
-    var inTimeParam = newAdmitTime + '##' + bystander + '@@' + bystanderPhone;
+    //var inTimeParam = newAdmitTime + '##' + bystander + '@@' + bystanderPhone;
+    var inTimeParam = newAdmitTime + '##' + bystander + '@@' + bystanderPhone + '@@' + ($('#CounsellorName').val() || 0);
 
     var data = {};
     data.IPMainId = $('#IPPrimaryId').val();
@@ -549,10 +600,16 @@ function SaveNewAdmitDateTime() {
 
         var AA = (result[i].InTime).split("##");
 
+        
+
         $("#IPSavedTime").val(AA[0]);
 
         $("#bystandername").val(AA[1]);
-        $("#bystanderphone").val(AA[2]);
+        //$("#bystanderphone").val(AA[2]);
+        //$("#CounsellorName").val(AA[3] || 0);
+        var PH = (AA[2] || '').split('@@');
+        $("#bystanderphone").val(PH[0]);
+        $("#CounsellorName").val(PH[1] || 0);
 
 
         $("#RoomId").val(result[i].RoomId);
@@ -816,8 +873,8 @@ function datatableWithsearch(tablename, download, title, tableButtonContainerId)
     } else {
         table = $('#' + tablename).DataTable({
             "columnDefs": [
-                            { "width": "5%", "targets": 11 },
-                            { "width": "7%", "targets": 10 },
+                { "width": "5%", "targets": 12 },
+                { "width": "7%", "targets": 11 },
             ],
         });
     }
