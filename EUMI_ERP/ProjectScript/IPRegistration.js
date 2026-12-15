@@ -606,7 +606,7 @@ function SaveNewAdmitDateTime() {
 
         $("#bystandername").val(AA[1]);
         //$("#bystanderphone").val(AA[2]);
-        //$("#CounsellorName").val(AA[3] || 0);
+        
         var PH = (AA[2] || '').split('@@');
         $("#bystanderphone").val(PH[0]);
         $("#CounsellorName").val(PH[1] || 0);
