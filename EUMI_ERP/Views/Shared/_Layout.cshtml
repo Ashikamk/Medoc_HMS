@@ -4061,3 +4061,44 @@
 
 
 
+
+<script>
+    // Skip OTP popup for users who have the "Skip OTP" menu right
+    var SKIP_OTP_MENU = 'M433';
+
+    $(document).ready(function () {
+        if (usermenu1.indexOf(SKIP_OTP_MENU) == -1) return;
+
+        var div = document.getElementById('OTPDiv');
+        if (!div) return;
+
+        var lastAction = null;
+        document.addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('#btnedit, #btndelete') : null;
+            if (b) lastAction = (b.id === 'btnedit') ? 0 : 1;
+        }, true);
+
+        new MutationObserver(function () {
+            if (div.style.display !== 'block') return;
+            if (typeof OTPCheck !== 'function') return;
+
+            var flag = parseInt($('#otptype').val());       // LabBill pattern
+            if (isNaN(flag)) flag = lastAction;             // Purchase pattern
+
+            if (flag === null || isNaN(flag)) {
+                // CaseSheet pattern: OTPCheck(status) only, no flag
+                if (OTPCheck.length === 1) {
+                    $('#OTPDiv').hide();
+                    $('#txtotp,#otpremarks,#otp').val('');
+                    OTPCheck(1);
+                }
+                return;                                     // unknown page: normal OTP popup
+            }
+
+            lastAction = null;
+            $('#OTPDiv').hide();
+            $('#txtotp,#otpremarks,#otp').val('');
+            OTPCheck(1, flag);
+        }).observe(div, { attributes: true, attributeFilter: ['style'] });
+    });
+</script>

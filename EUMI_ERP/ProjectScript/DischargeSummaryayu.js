@@ -113,7 +113,12 @@ function LoadDate() {
         locale: {
             format: 'DD/MM/YYYY'
         }
+    //}).val(CurDate);
+
+        //$('#SurgeryDate').daterangepicker({
     }).val(CurDate);
+
+    $('#Dischargetime').val(moment().format('HH:mm'));
 
     $('#SurgeryDate').daterangepicker({
         startDate: CurDate,
@@ -723,7 +728,8 @@ function SaveAndUpdate(flag) {
     data.PName = $('#PName').val();
     data.OPVisitId = $('#OPVisitId').val();
     data.AdmittedDate = $('#AdmittedDate').val();
-    data.DischargeDate = $('#DischargeDate').val();
+    //data.DischargeDate = $('#DischargeDate').val();
+    data.DischargeDate = GetDischargeDateTime();
     data.Reasons = $('#Reasons').val();
     data.Diagnosis = $('#Diagnosis').val();
     data.PresentComplaints = $('#PresentComplaints').val();
@@ -734,7 +740,7 @@ function SaveAndUpdate(flag) {
     data.Examination = $('#Examination').val();
     data.GenExamination = $('#GenExamination').val();
     data.Course = $('#Course').val();
-   // data.Treatment = $('#Treatment').val();
+    // data.Treatment = $('#Treatment').val();
     data.Treatment = $('#Treatment').val() + '@@@' + $('#Allergies').val() + '###' + $('#icd10').val() + '%%%' + $('#MedPrevious').val() + '***' + $('#emergencycase').val();
     data.DischargeAdvice = $('#DischargeAdvice').text();
     data.RS = $('#RS').val();
@@ -842,7 +848,10 @@ function ShowDischargeGet(result) {
         $('#PName').val(result[0].PName);
         $('#OPVisitId').val(result[0].OPVisitId);
         $('#AdmittedDate').val(result[0].AdmittedDate);
-        $('#DischargeDate').val(result[0].DischargeDate);
+        //$('#DischargeDate').val(result[0].DischargeDate);
+        var disParts = (result[0].DischargeDate || '').split(' - ');
+        $('#DischargeDate').val($.trim(disParts[0]));
+        $('#Dischargetime').val($.trim(disParts[1] || ''));
         $('#Reasons').val(result[0].Reasons);
         $('#Diagnosis').val(result[0].Diagnosis);
         $('#PresentComplaints').val(result[0].PresentComplaints);
@@ -853,7 +862,7 @@ function ShowDischargeGet(result) {
         $('#Examination').val(result[0].Examination);
         $('#GenExamination').val(result[0].GenExamination);
         $('#Course').val(result[0].Course);
-       // $('#Treatment').val(result[0].Treatment);
+        // $('#Treatment').val(result[0].Treatment);
         var parts = result[0].Treatment.split(/@@@|###|%%%|\*\*\*/);
         $('#Treatment').val(parts[0]);
         $('#Allergies').val(parts[1]);
@@ -876,8 +885,8 @@ function ShowDischargeGet(result) {
         GetPatient(result[0].PatientId);
         GetLabDetails(result[0].RegNo, result[0].RegSeries);
 
-       
-        
+
+
         closelist(0);
         $('#btndelete').show();
 
@@ -885,14 +894,15 @@ function ShowDischargeGet(result) {
         DocGet(result[0].IP_Number, result[0].IP_Year);
 
         debugger;
-        const [day, month, year] = (result[0].DischargeDate).split('/').map(Number);
+        //const [day, month, year] = (result[0].DischargeDate).split('/').map(Number);
+        const [day, month, year] = $.trim(disParts[0]).split('/').map(Number);
         const date = new Date(year, month - 1, day);
-        date.setDate(date.getDate() + parseInt(result[0].AfterDays||0));
+        date.setDate(date.getDate() + parseInt(result[0].AfterDays || 0));
         const newDay = String(date.getDate()).padStart(2, '0');
         const newMonth = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
         const newYear = date.getFullYear();
         $('#AfterDate').val(`${newDay}/${newMonth}/${newYear}`);
-       
+
     }
 }
 

@@ -87,8 +87,8 @@
                                         </div>
                                         <div class="row mt-2">
                                             <div class="col-md-8">
-                                                <div id="customView" class="jsgrid" style="position: relative; height: 375px; width: auto;overflow-x: auto;overflow-y:hidden ">
-                                                    <div class="jsgrid-grid-header" style="width:100%;">
+                                                <div id="customView" class="jsgrid" style="position: relative; height: 490px; width: auto;overflow-x: auto;overflow-y:hidden ">
+                                                    <div class="jsgrid-grid-header">
                                                         <table class="jsgrid-table table-bordered">
                                                             <tbody>
                                                                 <tr class="FormHeadClr">
@@ -102,7 +102,10 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div class="jsgrid-grid-header" style="width:100%;">
+                                                    @*<div class="jsgrid-grid-header" style="position: relative; overflow-x: auto;overflow-y:scroll; height: 315px; width:100%;">
+
+                                                        </div>*@
+                                                    <div id="proddiv" class="" style="position: relative; overflow-x: auto;overflow-y:scroll; height: 490px; width:100%;">
                                                         <table class="jsgrid-table table-bordered">
                                                             <tbody>
                                                                 <tr>
@@ -124,16 +127,24 @@
                                                                     <th class="jsgrid-header-cell jsgrid-align-right p-0" style="width:15%"><input type="text" id="" style="border:none" class="form-control form-control-sm disbtext" autocomplete="off" disabled> </th>
                                                                     <th class="jsgrid-header-cell jsgrid-align-left" id="salesremarks" style="width:40%"> </th>
                                                                 </tr>
+
+                                                                <tr>
+                                                                    <th colspan="3" class="jsgrid-header-cell jsgrid-align-left" style="width:30%">UPI SALES</th>
+                                                                    <th class="jsgrid-header-cell jsgrid-align-right p-0" style="width:15%">
+                                                                        <input type="text" id="UPIsales0" style="display:none" class="form-control form-control-sm disbtext" autocomplete="off" disabled>
+                                                                        <input type="text" id="UPIsalesdis" style="border:none" class="form-control form-control-sm disbtext" autocomplete="off" disabled>
+                                                                    </th>
+                                                                    <th class="jsgrid-header-cell jsgrid-align-right p-0" style="width:15%"><input type="text" id="" style="border:none" class="form-control form-control-sm disbtext" autocomplete="off" disabled> </th>
+                                                                    <th class="jsgrid-header-cell jsgrid-align-left" id="UPIremarks" style="width:40%"> </th>
+                                                                </tr>
                                                             </tbody>
                                                         </table>
-                                                    </div>
-                                                    <div id="proddiv" class="" style="position: relative; overflow-x: auto;overflow-y:scroll; height: 315px; width:100%;">
                                                         <table class="jsgrid-table table-bordered" id="TblCashBook"></table>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
-                                                <div id="customView1" class="jsgrid" style="position: relative; height: 375px; width: auto;overflow-x: auto;overflow-y:hidden ">
+                                                <div id="customView1" class="jsgrid" style="position: relative; height: 500px; width: auto;overflow-x: auto;overflow-y:hidden ">
                                                     <div class="jsgrid-grid-header" style="width:100%;">
                                                         <table class="jsgrid-table table-bordered">
                                                             <tbody>
@@ -147,7 +158,7 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div style="position: relative; overflow-x: auto;overflow-y:scroll; height: 315px; width:100%;">
+                                                    <div style="position: relative; overflow-x: auto;overflow-y:scroll; height: 490px; width:100%;">
                                                         <table class="jsgrid-table table-bordered" id="AccountTbl">
                                                             <tr>
                                                                 <td class="jsgrid-align-center" style="width:10%"></td>
@@ -242,7 +253,7 @@
             SaveAccounts();
         });
 
-        //  AddToTable(0,0);
+        // AddToTable(0,0);
         // Rowcntcheck();
 
         LoadAccount2(1);
@@ -257,6 +268,16 @@
         $('#AccountHead0').focus();
     }
 
+
+    function sentmail() {
+
+
+    }
+
+
+
+
+
     function LoadDate()
     {
         $('#BookDate').daterangepicker({
@@ -265,6 +286,8 @@
             showDropdowns: true,
             locale: { format: 'DD/MM/YYYY' },
         }).val(CurDate);
+
+        $('#BookDate').val(CurDate);
     }
 
     function formrefresh() {
@@ -301,15 +324,15 @@
     }
 
     function Getslno(result) {
-        debugger;
         for (var k = 0; k < result.length; k++) {
-          
-            $('#BookName').val(result[k].PettyCashAccount);
-            $('#BookCode').val(result[k].PettyCashAccount);
+            $('#BookName').val('CASH BOOK');
+            $('#BookCode').val(result[k].AdditionalService);
             $('#CashCode').val(result[k].GICash);
 
             $('#BookId').val(1);
-            balload123(result[k].AdditionalService, result[k].GICash);
+            //balload(result[k].AdditionalService, result[k].GICash);
+            console.log('MiniAccounts accounts -> DealerFee:', result[k].DealerFee, ' StorageFee:', result[k].StorageFee);
+            balload123(result[k].DealerFee, result[k].StorageFee);
         }
     }
 
@@ -321,6 +344,7 @@
                 $("#AccountCode" + Id).val('');
                 var data = {};
                 data.AccCode = $("#AccountHead" + Id).val();
+                data.DeptId = ERPDeptId;
                 $.ajax({
                     url: '../AccountsErp/AccSearch',
                     type: "POST",
@@ -364,6 +388,7 @@
                 $('#AccountsId' + Id).val(0);
                 var data = {};
                 data.AccCode = $("#Accounts" + Id).val();
+                data.DeptId = ERPDeptId;
                 $.ajax({
                     url: '../AccountsErp/AccSearch',
                     type: "POST",
@@ -407,6 +432,7 @@
                 $('#OpenBalance0,#OpenBalanceNew,#BookCode').val('');
                 var data = {};
                 data.AccCode = $("#BookName").val();
+                data.DeptId = ERPDeptId;
                 $.ajax({
                     url: '../AccountsErp/AccSearch',
                     type: "POST",
@@ -442,44 +468,129 @@
     }
 
 
-    function balload123(ACCode, CASHCODE) {
+    //function balload123(ACCode, CASHCODE) {
 
-        var data = {};
-        data.CashBook = ACCode;
-        data.SalesBook = CASHCODE;
-        data.VoucherDate = $('#BookDate').val();
-        data.Flag = ERPDeptId;
-        $.ajax({
+    //    var data = {};
+    //    data.CashBook = ACCode;
+    //    data.SalesBook = CASHCODE;
+    //    data.VoucherDate = $('#BookDate').val();
+    //    data.Flag = ERPDeptId;
+    //    $.ajax({
+    //        type: "POST",
+    //        url: "../../AccountsErp/AccountbalGetandGetssalesandcash",
+    //        data: data,
+    //        success: function (result) {
+
+    //            if (result.oList.length == 0) { $('#OpenBalance0,#OpenBalanceNew').val(parseFloat(0).toFixed(Decimal)); }
+    //            else
+    //            {
+
+    //                $('#Cashsales0').val(parseFloat(result.oList[0].SalesAmt).toFixed(Decimal));
+    //                $('#OpenBalance0').val(parseFloat(result.oList[0].bal).toFixed(Decimal));
+
+    //                $('#Cashsalesdis').val(parseFloat(-1*result.oList[0].SalesAmt).toFixed(Decimal));
+    //                $('#OpenBalancedis').val(parseFloat(-1 * result.oList[0].bal).toFixed(Decimal));
+
+    //                $('#UPIsales0').val(parseFloat(result.oList[1].bal).toFixed(Decimal));
+    //                $('#UPIsalesdis').val(parseFloat(result.oList[1].bal).toFixed(Decimal));
+
+
+    //                $('#salesremarks').text(result.oList[0].remarks);
+
+    //            }
+    //            CalcColsing(0);
+    //        }
+    //    });
+    //}
+
+    var UPI_ACC_CODE = '';   // UPI sales account code
+
+    function getAccId(code) {
+        return $.ajax({
+            url: '../AccountsErp/AccSearch',
             type: "POST",
-            url: "../../AccountsErp/AccountbalGetandGetssalesandcash",
-            data: data,
-            success: function (result) {
-
-                if (result.oList.length == 0) { $('#OpenBalance0,#OpenBalanceNew').val(parseFloat(0).toFixed(Decimal)); }
-                else
-                {
-
-                    $('#Cashsales0').val(parseFloat(result.oList[0].SalesAmt).toFixed(Decimal));
-                    $('#OpenBalance0').val(parseFloat(result.oList[0].bal).toFixed(Decimal));
-
-                    $('#Cashsalesdis').val(parseFloat(-1*result.oList[0].SalesAmt).toFixed(Decimal));
-                    $('#OpenBalancedis').val(parseFloat(-1 * result.oList[0].bal).toFixed(Decimal));
-
-                    $('#salesremarks').text(result.oList[0].remarks);
-
-                }
-                CalcColsing();
-            }
+            data: { AccCode: code, DeptId: ERPDeptId },
+            dataType: "json"
+        }).then(function (list) {
+            var m = $.grep(list, function (x) { return $.trim(x.AccCode) == $.trim(code); })[0];
+            return m ? m.AccId : 0;
         });
     }
 
+    function getGroupId(code) {
+        return $.ajax({
+            url: '../Master/AccountScheduleSearch',
+            type: "POST",
+            data: { AccountCode: code },
+            dataType: "json"
+        }).then(function (list) {
+            var m = $.grep(list, function (x) { return $.trim(x.AccountCode) == code; })[0];
+            if (!m) console.log('Group not found: ' + code);
+            return m ? m.AcntId : 0;
+        });
+    }
 
+    function getDayBalance(accId, grpId) {
+        var bal = { opening: 0, day: 0 };
+        if (!accId && !grpId) return $.Deferred().resolve(bal).promise();
 
-    function balload(ACCode) {
+        return $.ajax({
+            type: "POST",
+            url: "../AccountsReport/AccountStatement",
+            data: {
+                DateFrom: $('#BookDate').val(),
+                DateTo: $('#BookDate').val(),
+                AccountCode: accId || '',
+                AccountGroup: grpId || '',
+                DeptId: ERPDeptId,
+                CostCode: 0,
+                Opening: 1,
+                UserId: ERPUserId,
+                Summery: 0,
+                Currency: 0,
+                Var1: 0,
+                Var2: 1
+            }
+        }).then(function (result) {
+            $.each(result || [], function (i, r) {
+                var amt = parseFloat(r.Debit || 0) - parseFloat(r.Credit || 0);
+                if (r.VDesc == 'OPENING') bal.opening += amt;
+                else if (r.VType && r.VType != 'BRV') bal.day += amt;
+            });
+            return bal;
+        });
+    }
+
+    function balload123(CASHCODE, UPICODE) {
+        var cashReq = CASHCODE
+            ? getAccId($.trim(CASHCODE)).then(function (id) { return getDayBalance(id, 0); })
+            : getDayBalance(0, 0);
+        var upiReq = UPICODE
+            ? getAccId($.trim(UPICODE)).then(function (id) { return getDayBalance(id, 0); })
+            : getDayBalance(0, 0);
+
+        $.when(cashReq, upiReq).done(function (cash, upi) {
+            $('#OpenBalance0').val((-1 * cash.opening).toFixed(Decimal));
+            $('#OpenBalancedis').val(cash.opening.toFixed(Decimal));
+            $('#OpenBalanceNew').val('');
+
+            $('#Cashsales0').val((-1 * cash.day).toFixed(Decimal));
+            $('#Cashsalesdis').val(cash.day.toFixed(Decimal));
+
+            $('#UPIsales0').val(upi.day.toFixed(Decimal));
+            $('#UPIsalesdis').val(upi.day.toFixed(Decimal));
+
+            CalcColsing(0);
+        }).fail(function (xhr) {
+            console.log('balance error', xhr.status, xhr.responseText);
+        });
+    }
+
+    function balload(ACCode,A) {
         var data = {};
         data.BankAccount = ACCode;
         data.VoucherDate = $('#BookDate').val();
-        data.Flag = 0;
+        data.Flag = ERPDeptId;
         $.ajax({
             type: "POST",
             url: "../../AccountsErp/AccountbalGetandGets",
@@ -490,12 +601,6 @@
                 else
                 {
                     balo = result.oList[0].bal;
-
-                    $('#OpenBalance0').val(parseFloat(balo).toFixed(Decimal));
-
-                   
-                    $('#OpenBalancedis').val(parseFloat(-1 * balo).toFixed(Decimal));
-
                     if (balo < 0) {
                         // balo = balo * -1;
                        // $('#OpenBalance0').val(parseFloat(0).toFixed(Decimal));  //+ ' CR'
@@ -511,7 +616,7 @@
         });
     }
 
-    function CalcColsing()
+    function CalcColsing(A)
     {
         $('#ClosingBalance').text((0).toFixed(Decimal));
 
@@ -537,7 +642,12 @@
         }
 
         $('#ClosingBalance').text((Amt).toFixed(Decimal));
+        if (A == 0) {
+            CloseAMTDD = (Amt).toFixed(Decimal);
+        }
     }
+
+    var CloseAMTDD = 0;
 
     function Rowcntcheck()
     {
@@ -616,7 +726,7 @@
                 TbId++;
                 ClearThisRow(Id);
             }
-            CalcColsing();
+            CalcColsing(1);
             FocusMove();
     }
 
@@ -751,7 +861,7 @@
             else if (flg == 1) {  //Debit keypress
                 $('#CreditAmt' + Id).val((0).toFixed(Decimal));
             }
-            CalcColsing();
+            CalcColsing(1);
         }
     }
 
@@ -766,7 +876,7 @@
             }
         }
         Rowcntcheck();
-        CalcColsing();
+        CalcColsing(1);
     }
     function RemoveTblRow2(Id) {
         var Slno = 2;
@@ -781,7 +891,20 @@
     }
 
     function SaveCashBook() {
-        if (parseInt($('.TblNewRow').length)==0)
+        var FLG = 0;
+        if ($('#BookDate').val() != $('#LayouEOD').text()) {
+            FLG = 1;
+        }
+
+        if (CloseAMTDD != $('#ClosingBalance').text()) {
+            FLG = parseInt(FLG+1);
+        }
+
+
+        if (FLG==2) {
+            warningshow('CLOSING AMOUNT NOT MATCH PLEASE CHECK', 'AccountHead0');
+        }
+        else if (parseInt($('.TblNewRow').length)==0)
         {
             warningshow('Please add Accounts', 'AccountHead0');
         }
@@ -928,6 +1051,8 @@
 
     function LoadResult(flg)
     {
+
+        CloseAMTDD = 0;
         if (flg == 0)
         {
 
@@ -939,12 +1064,20 @@
             LoadDefaultAcnt()
             if(CurDate!=$('#BookDate').val())
             {
-                $('#btnsubmit').prop("disabled", true);
+
+                if (usermenu1.indexOf("M209") != -1) {
+                    $('#btnsubmit').prop("disabled", false);
+                }
+                else {
+                    $('#btnsubmit').prop("disabled", true);
+                }
             }
             else
             {
                 $('#btnsubmit').prop("disabled", false);
             }
+
+
 
         }
         //LoadDefaultAcnt();
@@ -953,6 +1086,7 @@
 
     function CashBookLoad()
     {
+
         var data = {};
         data.BookDate = $.trim($("#BookDate").val());
         data.CashBookId = ERPDeptId;
@@ -977,6 +1111,7 @@
             url: "../AccountsErp/CashBookAccountGetandGets",
             data: data,
             success: function (result) {
+                //$('#TblCashBook').html('')
                 CashBookAcntGet(result.oList);
                 if (result.oList.length == 0) {
                     Rowcntcheck2();
@@ -1010,10 +1145,10 @@
             $('.tbtxt').css('border', 'none');
             LoadAccount(TId);
             TbId++;
-            balload(result[j].BOOKACC);
+            //balload(result[j].BOOKACC);
         }
         AddToTable(0, 0);
-        CalcColsing();
+        CalcColsing(0);
     }
 
     function CashBookAcntGet(result)
